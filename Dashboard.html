@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</script>
+<script>
+function toggleDropdown(event, element) {
+    event.stopPropagation();
+
+    const menuItem = element.closest('.menu-item');
+
+    // close other open dropdowns
+    document.querySelectorAll('.menu-item').forEach(item => {
+        if (item !== menuItem) {
+            item.classList.remove('active');
+        }
+    });
+
+    // toggle current dropdown
+    menuItem.classList.toggle('active');
+}
+</script>
+
+
+</head>
+<body>
+   
+    
+        <div class="sidebar">
+            <ul class="menu-lists">
+                <li class="menu-item"><a href="Dashboard.html"><ion-icon name="bar-chart" class="nav-icon"></ion-icon>Dashboard</a></li>
+                <li class="menu-item"><a href="#"><ion-icon name="information-circle" class="nav-icon"></ion-icon>About</a></li>
+              <li class="menu-item">
+  <div class="menu-link" onclick="toggleDropdown(event, this)">
+    <span class="menu-text">
+      <ion-icon name="person" class="nav-icon"></ion-icon>
+      Admin
+    </span>
+    <span class="menu-icon">
+      <ion-icon name="chevron-down-outline"></ion-icon>
+    </span>
+  </div>
+                    <ul class="dropdown">
+                        <li class="menu-item"><a href="register.html">Register</a></li>
+                        <li class="menu-item"><a href="message.html"> Message</a></li>
+                    </ul>
+                </li>
+              <li class="menu-item">
+  <div class="menu-link" onclick="toggleDropdown(event, this)">
+    <span class="menu-text">
+      <ion-icon name="gift" class="nav-icon"></ion-icon>
+      Service
+    </span>
+    <span class="menu-icon">
+      <ion-icon name="chevron-down-outline"></ion-icon>
+    </span>
+  </div>
+                    <ul class="dropdown">
+                        <li class="menu-item"><a href="#">Insurance</a></li>
+                        <li class="menu-item"><a href="#">Claims</a></li>
+                        <li class="menu-item"><a href="#">Policies</a></li>
+                    </ul>
+                </li>
+                <li class="menu-item"><a href="#"><ion-icon name="call" class="nav-icon"></ion-icon>Contact</a></li>
+                <li class="menu-item"><a href="#"><ion-icon name="log-out" class="nav-icon"></ion-icon>Logout</a></li>
+            </ul>
+        </div>
+        <div class="main-content">
+            <div class="header">
+      <div class="logo">
+        <img src="./logo.png">
+      </div>
+      <div class="user">
+        <div class="user-details">
+          <span class="user-detail">Welcome User</span>
+                <span class="separator">|</span>
+                 <span class="user-detail">Last login: 10 Sep 2025</span>
+                 <span class="separator">|</span>
+                  <span class="user-detail">Branch: Chennai</span>
+                  </div>
+                  <div class="user-image">
+            <img src="./user.jpg" alt="User Image">
+                  </div>
+      </div>
+    </div>
+        <div class="row">
+            <div class="dash-1">
+                  <div class="dashboard-left">
+                   
+         
+         <canvas id="slaChart"></canvas></div>
+          <h3>Monthly Performance</h3>
+         <div class="dash-line"></div>
+         
+         <!-- <div class="title">
+             <h3>Monthly Performance</h3> 
+             <p ><ion-icon name="podium-outline" class="icon"></ion-icon>     Total no of insurance data in monthly wise</p>
+             
+         </div> -->
+            </div>
+            <div class="dash-2">
+               <h2>Insurance overview</h2>
+  <canvas id="donutChart"></canvas>
+            </div>
+        </div>
+        <div class="rows">
+           <div class="one">
+            <h3>Users</h3>
+            <div class="line"></div>
+            <ion-icon name="person-outline" class="icon"></ion-icon>
+            <p class="title">No.of.Users Enrolled</p>
+            <p class="numbers">10000</p>
+            <div class="start"></div>
+            <div class="end"></div>
+           </div>
+           <div class="two">
+            <h3>Policy</h3>
+             <div class="line"></div>
+             <ion-icon name="bag-outline" class="icon"></ion-icon>
+            <p class="title">No.of.Policies Enrolled</p>
+            <p class="numbers">2000</p>
+            <div class="start"></div>
+            <div class="end"></div>
+           </div>
+           <div class="three">
+            <h3>Claims</h3>
+             <div class="line"></div>
+             <ion-icon name="analytics-outline" class="icon"></ion-icon>
+            <p class="title">No.of.Claims Enrolled</p>
+            <p class="numbers">1000</p>
+            <div class="start"></div>
+            <div class="end"></div>
+           </div>
+           <div class="four">
+            <h3>Insurance</h3>
+             <div class="line"></div>
+             <ion-icon name="podium-outline" class="icon"></ion-icon>
+            <p class="title">No.of.Insurance Enrolled</p>
+            <p class="numbers">400</p>
+            <div class="start"></div>
+            <div class="end"></div>
+           </div>
+        </div>
+        <div class="row-1">
+            <div class="dash-3">
+                 <h1>Progress Bars</h1>
+  <p class="subtitle">Showcase Progress in a Beautiful, Animated, Visual Representation</p>
+
+  <div class="card">
+    <div class="progress-item">
+      <div class="label">
+        <span>Design</span>
+        <span class="percent">85%</span>
+      </div>
+      <div class="bar">
+        <div class="fill" style="width:85%"></div>
+      </div>
+    </div>
+
+    <div class="progress-item">
+      <div class="label">
+        <span>Content</span>
+        <span class="percent">62%</span>
+      </div>
+      <div class="bar">
+        <div class="fill" style="width:62%"></div>
+      </div>
+    </div>
+
+    <div class="progress-item">
+      <div class="label">
+        <span>Marketing</span>
+        <span class="percent">74%</span>
+      </div>
+      <div class="bar">
+        <div class="fill" style="width:74%"></div>
+      </div>
+    </div>
+  </div>
+            </div>
+            <div class="dash-4">
+                  <div class="chart-header">
+        <h4>Overview</h4>
+        <span class="filter">Last 24 Hours</span>
+    </div>
+
+    <canvas id="overviewChart"></canvas>
+            </div>
+        </div>
+    <div class="footer">
+        <p>Developed by Gradatim</p>
+    </div>
+    </div>
+    <!-- <script>
+const overviewCtx = document.getElementById('overviewChart').getContext('2d');
+
+new Chart(overviewCtx, {
+    type: 'line',
+    data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [
+            {
+                label: 'Insurance',
+                data: [40, 45, 30, 35, 50, 40, 55],
+                borderColor: '#1e88e5',
+                backgroundColor: 'transparent',
+                tension: 0.45,
+                pointRadius: 4,
+                pointBackgroundColor: '#1e88e5'
+            },
+            {
+                label: 'Policies',
+                data: [20, 25, 30, 45, 40, 30, 48],
+                borderColor: '#f9a825',
+                backgroundColor: 'transparent',
+                tension: 0.45,
+                pointRadius: 4,
+                pointBackgroundColor: '#f9a825'
+            },
+            {
+                label: 'Claims',
+                data: [10, 25, 30, 25, 35, 30, 42],
+                borderColor: '#8bc34a',
+                backgroundColor: 'transparent',
+                tension: 0.45,
+                pointRadius: 4,
+                pointBackgroundColor: '#8bc34a'
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            x: {
+                grid: { display: false },
+                ticks: { color: '#6c757d' }
+            },
+            y: {
+                grid: {
+                    color: '#eaeaea',
+                    borderDash: [4,4]
+                },
+                ticks: {
+                    color: '#6c757d',
+                    stepSize: 10
+                }
+            }
+        }
+    }
+});
+</script> -->
+    <!-- <script>
+
+const ctx = document.getElementById('slaChart').getContext('2d');
+
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['Jan','Feb','Mar','Apr','May','June','july','Aug'],
+    datasets: [
+      {
+        label: 'Insurance',
+        data: [6, 7, 3, 8, 5, 4, 6,7],
+        backgroundColor: '#1abc9c',
+         barThickness: 10
+      },
+      {
+        label: 'Claims',
+        data: [8, 5, 7, 5, 6, 6, 8,10],
+        backgroundColor: '#2980b9',
+         barThickness: 10
+      },
+      {
+        label: 'Policies',
+        data: [3, 3, 3, 0, 0, 3, 2,7],
+        backgroundColor: '#e84393',
+         barThickness: 10
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: {
+        position: 'top'
+      }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: {
+          stepSize: 2
+        }
+      }
+    }
+  }
+});
+</script> -->
+<!-- <script> -->
+<!-- // document.addEventListener("DOMContentLoaded", function () {
+//     const ctx = document.getElementById('donutChart');
+
+//     new Chart(ctx, {
+//         type: 'doughnut',
+//         data: {
+//             labels: ['Users','Insurance', 'Claims', 'Policies'],
+//             datasets: [{
+//                 data: [10000,2000, 1000, 500],
+//                 backgroundColor: [
+//                     '#29b8aa',
+//                     '#7e57c2',
+//                     '#ffc107',
+//                     '#ffa726'
+//                 ],
+//                 borderWidth: 0
+//             }]
+//         },
+//         options: {
+//             responsive: true,
+//              cutout: '65%',
+//             plugins: {
+//                 legend: {
+//                     position: 'right',
+//                     labels: {
+//                         color: '#1a2a5e',
+//                         boxWidth: 14,
+//                         padding: 20
+        
+        
+
+//                 }}
+//             }
+//         }
+//     });
+// }); -->
+<!-- </script> -->
+<script src="slachart.js"></script>
+<script src="donutchart.js"></script>
+<script src="overviewchart.js"></script>
+</body>
+</html>
